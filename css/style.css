@@ -1,0 +1,294 @@
+/* ===================================================
+   Ledger — Expense & Budget Visualizer
+   Theme: paper receipt aesthetic
+=================================================== */
+
+:root {
+  --paper: #f7f3ea;
+  --paper-raised: #ffffff;
+  --ink: #1f2b23;
+  --ink-soft: #5b6b60;
+  --line: #d8d0bd;
+  --green: #1f6f4c;
+  --green-dark: #164f37;
+  --red: #b3452c;
+  --gold: #c9982f;
+
+  --food: #2f8f5b;
+  --transport: #2f6fa0;
+  --fun: #c9772f;
+  --extra1: #8452a8;
+  --extra2: #b3452c;
+
+  --radius: 10px;
+  --mono: "Courier New", Courier, monospace;
+  --sans: "Helvetica Neue", Arial, sans-serif;
+
+  --bg: var(--paper);
+  --surface: var(--paper-raised);
+  --text: var(--ink);
+  --text-soft: var(--ink-soft);
+  --border: var(--line);
+}
+
+[data-theme="dark"] {
+  --bg: #181c19;
+  --surface: #222822;
+  --text: #eee8da;
+  --text-soft: #9aa79d;
+  --border: #363f38;
+  --paper-raised: #222822;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--sans);
+  background: var(--bg);
+  color: var(--text);
+  transition: background 0.25s ease, color 0.25s ease;
+  min-height: 100vh;
+}
+
+.app {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 20px 16px 60px;
+}
+
+/* Header */
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 4px 20px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-mark {
+  font-size: 26px;
+  color: var(--green);
+  font-weight: 700;
+}
+
+.brand h1 {
+  font-size: 20px;
+  letter-spacing: 0.04em;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.theme-toggle {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+/* Balance card */
+.balance-card {
+  background: var(--green-dark);
+  color: #f4f1e6;
+  border-radius: var(--radius);
+  padding: 24px;
+  text-align: center;
+  margin-bottom: 18px;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.12);
+}
+
+.balance-label {
+  font-size: 12px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  opacity: 0.75;
+  margin: 0 0 6px;
+}
+
+.balance-amount {
+  font-family: var(--mono);
+  font-size: 40px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.balance-sub {
+  font-size: 12px;
+  opacity: 0.7;
+  margin: 8px 0 0;
+}
+
+.balance-sub.over-limit {
+  color: #ffb4a3;
+  opacity: 1;
+  font-weight: 600;
+}
+
+/* Cards */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px;
+  margin-bottom: 18px;
+}
+
+.card-title {
+  font-size: 15px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin: 0 0 14px;
+  color: var(--text);
+}
+
+.card-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.card-header-row .card-title { margin: 0; }
+
+/* Form */
+.field {
+  margin-bottom: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field label {
+  font-size: 12px;
+  color: var(--text-soft);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+input, select {
+  font-family: var(--sans);
+  font-size: 15px;
+  padding: 10px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+}
+
+input:focus, select:focus, button:focus {
+  outline: 2px solid var(--gold);
+  outline-offset: 1px;
+}
+
+.error-msg {
+  color: var(--red);
+  font-size: 12px;
+  min-height: 14px;
+}
+
+.link-btn {
+  background: none;
+  border: none;
+  color: var(--green);
+  font-size: 13px;
+  cursor: pointer;
+  padding: 0 0 12px;
+  text-align: left;
+  text-decoration: underline;
+}
+
+.submit-btn {
+  width: 100%;
+  background: var(--green);
+  color: #fff;
+  border: none;
+  padding: 13px;
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.submit-btn:hover { background: var(--green-dark); }
+
+.sort-select {
+  max-width: 170px;
+}
+
+/* Grid layout */
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+
+@media (min-width: 720px) {
+  .grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Transaction list */
+.transaction-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 340px;
+  overflow-y: auto;
+}
+
+.transaction-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 4px;
+  border-bottom: 1px dashed var(--border);
+}
+
+.transaction-item:last-child { border-bottom: none; }
+
+.t-info { display: flex; flex-direction: column; gap: 4px; }
+.t-name { font-weight: 600; font-size: 14px; }
+.t-amount { font-family: var(--mono); font-size: 14px; color: var(--green); }
+.t-category {
+  align-self: flex-start;
+  font-size: 11px;
+  padding: 2px 8px;
+  border-radius: 20px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--text-soft);
+}
+
+.delete-btn {
+  background: none;
+  border: 1px solid var(--red);
+  color: var(--red);
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.delete-btn:hover { background: var(--red); color: #fff; }
+
+.empty-state {
+  color: var(--text-soft);
+  font-size: 13px;
+  text-align: center;
+  padding: 24px 8px;
+}
+
+canvas#spendingChart {
+  max-height: 280px;
+}
